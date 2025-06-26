@@ -1,4 +1,4 @@
-This manual provides instructions for each cell of TEM_analyzer. You can run the cells with the provided image (TEM image of Fe3GaTe2 single crystal) and parameters as a tutorial.
+This manual provides instructions for each cell of `TEM_analyzer`. You can run the cells with the provided image (TEM image of Fe<sub>3</sub>GaTe<sub>2</sub> single crystal) and parameters as a tutorial.
 
 ### 1. Import modules
 
@@ -24,6 +24,23 @@ The second shows the rotated and cropped image, after applying the threshold, as
 
 ![image](https://github.com/user-attachments/assets/1900a925-84e6-4d6b-9067-8aa7da453c52)
 
+### 4. Lattice positions generator and intensity investigator
 
+![image](https://github.com/user-attachments/assets/78589c1e-a285-4b33-9a3f-351f09152c40)
 
+`TEM_analyzer` uses the lattice information you provide as the initial guess parameters for TEM image simulation. This cell inputs the lattice information, and you can check that the lattice information you provide is well matched with the lattice structure of the TEM image. `TEM_analyzer` only provides a rectangular unit cell. `x` and `y` are the lateral and vertical lattice parameters of the unit cell, respectively, in Angstroms. `x_off` and `y_off` are x and y coordinates of the lattice point of the upper left unit cell in pixels. Lattice points are defined as the upper left corner of each unit cell. Note that the x coordinate increases from left to right and the y coordinate increases from top to bottom. `len_pix ` is the length of one pixel in Angstroms. `row` and `col` are the number of rows and columns of the unit cell in the TEM image. `sliding` is for the unexpected displacement of the rows with respec to the first row. 
+
+This cell outputs three features. The first one shows you the TEM image with the unit cell grid drawn based on the inputs you provide, as follows. 
+
+![image](https://github.com/user-attachments/assets/f630a477-cfd4-4980-8312-ba13d2bb4f3b)
+
+You can check if the lattice information well describes the TEM image. The second one shows you each cell of the unit cell grid separately, allowing you to check them more carefully.
+
+![image](https://github.com/user-attachments/assets/faf58437-a32e-4d75-acef-346fac924abe)
+
+The last output utilizes the notebook interactive widget. It shows the average cell of the unit cell grid (left), horizontal intensity scatter (middle), and the vertical intensity scanner (right), with the manipulators on top, as follows.
+
+![image](https://github.com/user-attachments/assets/39197dab-7247-42b0-9908-7fa224968937)
+
+As you tune the horizon and vertical manipulator, the red and blue lines on the left figure move, respectively. The middle and right figures show the intensity profile of the red and blue lines, respectively. You can check the overall intensity of each atom. You will need the information to input the initial guess of atomic intensity. 
 

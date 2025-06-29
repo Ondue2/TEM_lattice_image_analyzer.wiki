@@ -74,4 +74,40 @@ In `TEM_analyzer`, Gaussian fitting is only conducted within certain areas cover
 
 Lattice optimization cell conducts the fitting of the TEM image and optimizes the lattice parameters. The optimized lattice parameters and the Gaussian function parameters will be saved with the file names assigned to `lattice_atom_positions_file_name` and `params_init_file_name`, respectively. The atomic coordinates for every single atom and corresponding Gaussian function parameters will also be generated for future optimization and will be saved with the file names assigned to `every_positions_init_file_name` and `every_params_init_file_name`, respectively. You can also specify the file name for the loss data with `loss_file_name`.
 
-![image](https://github.com/user-attachments/assets/6d3e5a04-bf41-4582-b4e7-23cd82a60042)
+Lattice optimization will optimize the position information, like lattice constants or atomic coordinates, and the amplitude information, like Gaussian amplitude and width, separately. `num_amp` is the number of iterations for amplitude information in a set. `num_posit` is the number of iterations for position information in a set. For example, if `num_amp` = 2, and `num_posit` = 3, the program conducts the amplitude optimization 2 times and subsequently conducts the position optimization 3 times, compositing to a set. `num_epoch` is the number of sets that will be iterated. For amplitude optimization, the Adam optimizer will be used, and `learning_rate` is the rate for the Adam optimizer. For position optimization, you can choose what kind of position information should be updated. If you want to update the lattice constants and sliding, make `lattices_update` True. If you want to update atomic coordinates in the unit cell, make `positions_update` True. 
+
+The output of this cell will give the track of the loss decrease as shown in the printed forms and graph, as follows.
+
+![image](https://github.com/user-attachments/assets/685ae7ad-895f-4ce7-8ae4-d30a3df17855)
+
+### 8. Lattice optimization results
+
+![image](https://github.com/user-attachments/assets/df10c896-4c42-4f02-89d8-7c2d69728146)
+
+This cell will output the results of lattice optimization based on the saved information. First, it will print and save the lattice information as follows.
+
+![image](https://github.com/user-attachments/assets/f712c63d-f1ef-4c07-8e74-0c962d56fcec)
+
+Second, it will output the TEM image with the position markers based on the optimization. 
+
+![image](https://github.com/user-attachments/assets/a01ca740-104d-4f3a-985c-280129edcfda)
+
+Lastly, it will output the TEM image without a marker and the simulated image, which is a result of the optimization, for the comparison.
+
+![image](https://github.com/user-attachments/assets/9b2c41d2-1891-4433-bf21-f2ad8d8db646)
+
+### 8. Lattice optimization unit cell simulation
+
+This cell outputs the comparison between the unit cell drawn by the initial guess and the optimized parameters with position markers. It is useful to showcase the difference or symmetry breaking caught by the optimization process. Here is the example.
+
+![image](https://github.com/user-attachments/assets/4f68a01a-8f67-4d57-b577-40c9247e1b03)
+
+Here, we found the unexpected atomic position shift (the green circles)!
+
+### 9. Parameter initialization for free atom optimization
+
+In the following cell of free atom optimization, atomic coordinates, Gaussian amplitudes, and widths will be optimized separately. This cell initializes the parameters to the values you got from the lattice optimization. 
+
+
+
+

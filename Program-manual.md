@@ -44,3 +44,32 @@ The last output utilizes the notebook interactive widget. It shows the average c
 
 As you tune the horizon and vertical manipulator, the red and blue lines on the left figure move, respectively. The middle and right figures show the intensity profile of the red and blue lines, respectively. You can check the overall intensity of each atom. You will need the information to input the initial guess of atomic intensity. 
 
+### 5. Atomic positions generator
+
+![image](https://github.com/user-attachments/assets/937e4dc5-c8f8-4cb9-8917-ed8e2ed55096)
+
+Here, you can put atomic coordinates in the unit cell as a dictionary into `Atom_positions_dic`. The unit is the ratio relative to the lattice constant of the unit cell of the TEM image. The output will show the coordinate markers in the unit cell of the TEM image, as follows.
+
+![image](https://github.com/user-attachments/assets/84d0afc1-d16c-4d48-b7fd-2b9147d725fb)
+
+### 6. Positions generator
+
+![image](https://github.com/user-attachments/assets/fcd2a0de-0dd8-4164-8a1d-cd487ed3f436)
+
+The output of this code will generate the position of the parkers in the TEM image based on the lattice information you provided. You can check that the markers are well approximating the real positions. The output will look as follows.
+
+![image](https://github.com/user-attachments/assets/4f36b709-9329-4eec-859b-9f921d75474f)
+
+7. Parameter initialization for lattice optimization
+
+![image](https://github.com/user-attachments/assets/aab50d00-1896-4734-a5af-58862820b4e0)
+
+This code is for the parameter initialization and hyperparameters for lattice optimization. In the following lattice optimization cell, the TEM image will be fitted, and the lattice constant and atomic positions in the unit cell, as well as corresponding Gaussian amplitudes and widths, will be optimized. Here, those parameters will be initialized based on the lattice information that you provided so far. If the optimization went wrong in the following lattice optimization cell, you can come back here to initialize parameters. 
+
+In `TEM_analyzer`, Gaussian fitting is only conducted within certain areas covering the images of atoms, since fitting the entire image is computationally expensive. The hyperparameter `pad_size_list` determines the fitting area for Gaussian fitting. `amplitude_pri` and `width_pri` specify the initial guess of the Gaussian amplitude and width, respectively, for each atom. In the following lattice optimization cell, the lattice constants x and y will be updated by the amount of the steps at each iteration. `x_update_step` and `y_update_step` are the hyperparameters for the steps. The reduced mean square (RMS) error between the simulated TEM image from Gaussian fitting and the given TEM image will be calculated and accumulated in `loss_array`.
+
+### 8. Lattice optimization
+
+![image](https://github.com/user-attachments/assets/32ab8aae-737c-4f6b-abb1-6e6134eca28b)
+
+Lattice optimization cell conducts the fitting of the TEM image and optimizes the lattice parameters. The optimized lattice parameters and the Gaussian function parameters will be saved with the file names assigned to `lattice_atom_positions_file_name` and `params_init_file_name`, respectively. The atomic coordinates for every single atom and corresponding Gaussian function parameters will also be generated for future optimization and will be saved with the file names assigned to `every_positions_init_file_name` and `every_params_init_file_name`, respectively. You can also specify the file name for the loss data with `loss_file_name`.

@@ -73,3 +73,5 @@ In `TEM_analyzer`, Gaussian fitting is only conducted within certain areas cover
 ![image](https://github.com/user-attachments/assets/32ab8aae-737c-4f6b-abb1-6e6134eca28b)
 
 Lattice optimization cell conducts the fitting of the TEM image and optimizes the lattice parameters. The optimized lattice parameters and the Gaussian function parameters will be saved with the file names assigned to `lattice_atom_positions_file_name` and `params_init_file_name`, respectively. The atomic coordinates for every single atom and corresponding Gaussian function parameters will also be generated for future optimization and will be saved with the file names assigned to `every_positions_init_file_name` and `every_params_init_file_name`, respectively. You can also specify the file name for the loss data with `loss_file_name`.
+
+![image](https://github.com/user-attachments/assets/6d3e5a04-bf41-4582-b4e7-23cd82a60042)

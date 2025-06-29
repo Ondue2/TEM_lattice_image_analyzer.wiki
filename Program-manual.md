@@ -108,6 +108,14 @@ Here, we found the unexpected atomic position shift (the green circles)!
 
 In the following cell of free atom optimization, atomic coordinates, Gaussian amplitudes, and widths will be optimized separately. This cell initializes the parameters to the values you got from the lattice optimization. 
 
+### 10. Free atom optimization
 
+This cell optimizes atomic coordinates, Gaussian amplitudes, and Gaussian widths separately. The coordinate information will be saved in `positions_file_name`, and the Gaussian amplitude and widths will be saved in `params_file_name`. The hyperparameters `num_epoch`, `num_amp`, and `num_posit` are almost the same as those in lattice optimization. Here, optimized positions are the positions of every single atom instead of the lattice parameters, and the optimized amplitudes are the amplitude and width of every single atom. See also the comments on `gamma` in the notebook.
+
+The output will show the loss history similar to the output of lattice optimization as follows.
+
+![image](https://github.com/user-attachments/assets/b9cddaa3-ba84-4174-9da7-bb2a02590092)
+
+You should see a significant decrease in loss as you move to the free atom optimization from the lattice optimization. Here, there are three losses. One is the current_loss_data, which is the RMS error between the TEM image and the simulated TEM image. Parameter regulation indicates how different the Gaussian amplitude and width are from the values obtained by the lattice optimization, which is scaled by the hyperparameter `reg_params`. Position regulation indicates how different the atomic coordinates are from the values obtained by the lattice optimization, which is scaled by the hyperparameter `reg_posits`. The total loss is the sum of three losses, and the program tries to reduce the total loss. That means, if `reg_params` and `reg_posits` are large, the program tries to keep the atomic coordinates and Gaussian parameters close to the values obtained by the lattice optimization. This helps with the stability of the optimization at the initial iteration. 
 
 

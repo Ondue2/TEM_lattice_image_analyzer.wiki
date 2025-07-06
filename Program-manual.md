@@ -82,9 +82,9 @@ The output of this cell will give the track of the loss decrease as shown in the
 
 ### 8. Lattice optimization results
 
-![image](https://github.com/user-attachments/assets/df10c896-4c42-4f02-89d8-7c2d69728146)
+![image](https://github.com/user-attachments/assets/24dd6256-d4fa-41d6-9283-2f62a768ae03)
 
-This cell will output the results of lattice optimization based on the saved information. First, it will print and save the lattice information as follows.
+This cell will output the results of lattice optimization based on the saved information. Input file names for the saved parameters. First, it will print and save the lattice information as follows.
 
 ![image](https://github.com/user-attachments/assets/f712c63d-f1ef-4c07-8e74-0c962d56fcec)
 
@@ -106,7 +106,9 @@ Here, we found the unexpected atomic position shift (the green circles)!
 
 ### 9. Parameter initialization for free atom optimization
 
-In the following cell of free atom optimization, atomic coordinates, Gaussian amplitudes, and widths will be optimized separately. This cell initializes the parameters to the values you got from the lattice optimization. 
+![image](https://github.com/user-attachments/assets/f2941109-e58e-4345-8be6-7fdaa0bad5de)
+
+In the following cell of free atom optimization, atomic coordinates, Gaussian amplitudes, and widths will be optimized separately. This cell initializes the parameters to the values you got from the lattice optimization. Input the file names for the saved parameters optimized by the lattice optimization.
 
 ### 10. Free atom optimization
 
@@ -117,5 +119,21 @@ The output will show the loss history similar to the output of lattice optimizat
 ![image](https://github.com/user-attachments/assets/b9cddaa3-ba84-4174-9da7-bb2a02590092)
 
 You should see a significant decrease in loss as you move to the free atom optimization from the lattice optimization. Here, there are three losses. One is the current_loss_data, which is the RMS error between the TEM image and the simulated TEM image. Parameter regulation indicates how different the Gaussian amplitude and width are from the values obtained by the lattice optimization, which is scaled by the hyperparameter `reg_params`. Position regulation indicates how different the atomic coordinates are from the values obtained by the lattice optimization, which is scaled by the hyperparameter `reg_posits`. The total loss is the sum of three losses, and the program tries to reduce the total loss. That means, if `reg_params` and `reg_posits` are large, the program tries to keep the atomic coordinates and Gaussian parameters close to the values obtained by the lattice optimization. This helps with the stability of the optimization at the initial iteration. 
+
+### 11. Free atom optimization results
+
+![image](https://github.com/user-attachments/assets/7c264429-2fc9-4ba1-91dd-35d3a56fe6fa)
+
+This cell takes inputs of the file names for the saved parameters and outputs the TEM image with position markers, whose positions have been optimized through the free atom optimization, as well as the given TEM image and simulated TEM image. The output looks like:
+
+![image](https://github.com/user-attachments/assets/c2f5fc5e-7fbd-4d34-9edf-3d573b88deb8)
+
+### 12. Cutting boundary row or col
+
+![image](https://github.com/user-attachments/assets/cf8561a5-1bf6-4d78-8eb0-652e320b747b)
+
+Sometimes, the fitting at image boundaries is not good. You can cut rows or columns. If you input cut_row = _n_, then the uppermost and downmost _n_ rows will be removed symmetrically. If you input cut_col = _n_, then the leftmost and rightmost _n_ columns will be removed symmetrically. 
+
+
 
 

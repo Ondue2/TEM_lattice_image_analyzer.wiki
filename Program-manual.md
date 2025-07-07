@@ -132,8 +132,33 @@ This cell takes inputs of the file names for the saved parameters and outputs th
 
 ![image](https://github.com/user-attachments/assets/cf8561a5-1bf6-4d78-8eb0-652e320b747b)
 
-Sometimes, the fitting at image boundaries is not good. You can cut rows or columns. If you input cut_row = _n_, then the uppermost and downmost _n_ rows will be removed symmetrically. If you input cut_col = _n_, then the leftmost and rightmost _n_ columns will be removed symmetrically. 
+Sometimes, the fitting at image boundaries is not good. You can cut rows or columns. If you input cut_row = _n_, then the uppermost and downmost _n_ rows will be removed symmetrically. If you input cut_col = _n_, then the leftmost and rightmost _n_ columns will be removed symmetrically. This cell will output the same images as the cell `Free atom optimization results`, but with cut images. The following output is with `cut_row` = 1 and `cut_col` = 3.
 
+![image](https://github.com/user-attachments/assets/3121dc32-786f-49da-ab24-4489b9d0c86b)
+
+### 13. Average and standard deviation of Gaussian parameters
+
+![image](https://github.com/user-attachments/assets/48784c68-887e-4dbc-95f1-951cdb9bebfb)
+
+This cell outputs the average Gaussian amplitudes and widths for each atom, along with their standard deviations. You can designate the directory where the output is saved. Here is the example. 
+
+![image](https://github.com/user-attachments/assets/1a9cc900-5cbb-41eb-a78c-0ed821630dcc)
+
+### 14. Average atomic positions and weighted average atomic positions in the unit cell
+
+![image](https://github.com/user-attachments/assets/e4db998a-f48d-4998-9436-046598574075)
+
+This cell outputs average positions for each atom in the unit cell, the weighted average positions, and also the average Gaussian parameters (the same ones as the output of the previous cell `Average and standard deviation of Gaussian parameters`). You can designate the directory where the output is saved. The following is an example of output.
+
+![image](https://github.com/user-attachments/assets/afaa2b6d-50cd-4951-89a8-a2ded12f5b52)
+
+### 15. Average unit cell and weighted average unit cell from free atom optimization
+
+![image](https://github.com/user-attachments/assets/95c43a4a-a418-4cd6-9e57-b8dd2dc42b1d)
+
+This cell outputs the simulated unit cells and the position markers with the average atomic positions and the weighted average atomic positions with the average Gaussian parameters. You can choose the resolution of the image with `resolution`. This is an example of output.
+
+![image](https://github.com/user-attachments/assets/513c8689-4b44-451c-a2c9-cc45eade8ced)
 
 
 

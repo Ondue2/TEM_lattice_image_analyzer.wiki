@@ -26,6 +26,12 @@
 
 `Atom_positions_dic` (`dict`): Dictionary whose keys are the names of symmetrically distinctive atoms in the unit cell, and the values are lists of corresponding atomic coordinates [x, y] in the ratio of the lattice constants.
 
-`posit_pix` (`list`): List of numpy arrays, whose elements are atomic coordinates [x, y] in the ratio of the lattice constants, for each symmetrically distinctive atom. The numpy arrays have the same information as the value lists of `Atom_positions_dic`. 
+`posit_pix` (`list`): List version of `Atom_positions_dic`. Each element is a numpy array containing the atomic coordinates [x, y] in the ratio of the lattice constants, like value lists of `Atom_positions_dic`, for each symmetrically distinctive atom.
+
+`atom_num_list` (`list`): List of integers, which are the number of each symmetrically distinctive atom in the unit cell. In other words, each element is the length of the value list in `Atom_positions_dic`.
+
+`atom_num_in_unit_cell` (`int`): Total number of atoms in the unit cell.
+
+`atom_name_list` (`list`): List of symmetrically distinctive atom names in the unit cell. In other words, each element is the key of `Atom_positions_dic`.
 
 `peak_finder_pad_size_list` (`list`): Pad size list for the peak finder. The length should be the same as the length of 

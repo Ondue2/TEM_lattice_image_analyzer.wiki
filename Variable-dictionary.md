@@ -34,4 +34,4 @@
 
 `atom_name_list` (`list`): List of symmetrically distinctive atom names in the unit cell. In other words, each element is the key of `Atom_positions_dic`.
 
-`peak_finder_pad_size_list` (`list`): Pad size list for the peak finder. The length should be the same as the length of 
+`peak_finder_pad_size_list` (`list`): Pad for peak finder is an area to be explored to find a peak. Based on the given tentative position in pixels (x, y), a pad is generated in the neighborhood of the tentative position in a way (x - pad_size:x + pad_size + 1, y - pad_size:y + pad_size + 1). And the peak finder searches for a pixel showing the intensity peak in the area. Pad size might need to be varaied depends on the atom type. `peak_finder_pad_size_list` is the list of pad_size for each symmetrically distinctive atom in `Atom_positions_dic`.

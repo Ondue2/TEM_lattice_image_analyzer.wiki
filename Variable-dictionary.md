@@ -20,5 +20,5 @@
 
 `tfv_dposit` (`tf.Variable`): This is positional modulation to be optimized through a Gaussian fitting to the atomic positions in `posit_pix_peaks`. The shape is (2, atom_num_in_unit_cell), where `tfv_dposit[0]` and `tfv_dposit[1]` have the positional modulation to x and y coordinates, respectively.
 
-`tfv_unit_cell_params` (`tf.Variable`): This is the Gaussian parameters to be optimized through a Gaussian fitting for each atom type in `Atom_positions_dic`. The shape is (4, n), where n is the number of atom types in `Atom_positions_dic`. `tfv_unit_cell_params[0] - tfv_unit_cell_params[3]` corresponds to Gaussian amplitude, Gaussian width along x, Gaussian width along y, and rotation angle of the Gaussian function, respectively.
+`tfv_unit_cell_params` (`tf.Variable`): This is the Gaussian parameters to be optimized through a Gaussian fitting for each atom type in `Atom_positions_dic`. The shape is (4, n), where n is the number of atom types in `Atom_positions_dic`. `tfv_unit_cell_params[0], tfv_unit_cell_params[1], tfv_unit_cell_params[2], and tfv_unit_cell_params[3],` corresponds to Gaussian amplitude, Gaussian width along x, Gaussian width along y, and rotation angle of the Gaussian function, respectively.
 

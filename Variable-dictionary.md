@@ -24,6 +24,10 @@
 
 `Fixed_params` (`list`): You can fix specific Gaussian parameters for a specific atom type. The element is a form of [param index, atom index]. For param index, 0, 1, 2, 3 for Gaussian amplitude, Gaussian width along x, Gaussian width along y, and rotation angle of the Gaussian function, respectively. With the atom index, you will refer to the atom type in the keys of `Atom_positions_dic` or `posit_pix`. For example, if you put like `Fixed_params = [[1,1], [2,2]]`, the Gaussian width along x of the atom with index 1 and the Gaussian width along y of the atom with index 2 will be fixed in the optimization.
 
+`atom_resolved_positions` (`list`): It has np.ndarrays with the shape (2, n) for each atom type, where the shape[0] stands for x and y coordinate and shape[1] stands for the number of atoms for the atom type. 
 
+`atom_resolved_params` (`list`): It has np.ndarrays with the shape (4, n) for each atom type, where the shape[0] stands for Gaussian amplitude, Gaussian width along x, Gaussian width along y, and rotation angle of the Gaussian function in order, and shape[1] stands for the number of atoms for the atom type. 
+
+`positions` (`np.ndarray`):
 
 

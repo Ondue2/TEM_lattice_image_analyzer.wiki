@@ -28,6 +28,9 @@
 
 `atom_resolved_params` (`list`): It has np.ndarrays with the shape (4, n) for each atom type, where the shape[0] stands for Gaussian amplitude, Gaussian width along x, Gaussian width along y, and rotation angle of the Gaussian function in order, and shape[1] stands for the number of atoms for the atom type. 
 
-`positions` (`np.ndarray`):
+`positions` (`np.ndarray`): This is a numpy array with the shape (2,n), where shape[0] stands for x and y coordinates and shape[1] is the number of all atoms. Different atom types are separated by ordering. For example, `positions[:,:n_atom1]` is allocated to atom1, and `positions[:,n_atom1:n_atom2]` is allocated to atom2, and so on, where n_atom1 and n_atom2 are the number of atom1 and atom2, respectively.  And, for a specific atom, the atomic positions in the unit cell on the first row and first column (the upper left unit cell) have the smallest indices, followed by left to right (keeping row and going to the column on the right side), followed by the next row.
+
+
+
 
 

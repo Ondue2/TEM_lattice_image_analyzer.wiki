@@ -18,27 +18,15 @@ Then, you will need to import TEM images. `HyperSpy` is a good module supporting
 
 And you might want to preprocess the image to make it easier to handle. You can rotate the image by assigning a finite angle to `rotate_angle`. You can also crop the image by setting the parameters of `x`, `y`, `width`, and `height`. The cropped image will be `TEM_array[y:y+height, x:x+width]`. You can also normalize image intensity by setting the maximum image intensity, and you can cut off intensity smaller than some threshold by setting `normalized_maximum_intensity` and `low_intensity_threshold`. The 2d numpy array of the processed image will be assigned to `im_analyzed`, and the tensor of it will be assigned to `tf_im_analyzed`. The processed image will show up for checking.
 
+### 4. Lattice parameter setting and check
 
+<img width="878" height="683" alt="image" src="https://github.com/user-attachments/assets/a3b2b4f6-2806-4bf3-bdcf-027471378336" />
 
-### 4. Lattice positions generator and intensity investigator
+You need to define a lattice to generate the initial optimization parameters. A rectangular unit cell that will fill the image semi-periodically will also be defined based on the lattice parameters. First, you should know the length of a pixel in angstroms, and put the value in `len_pix`. `x_lattice` and `y_lattice` are the lateral and vertical sizes ofthe rectangular unit cell in angstroms, respectively. Lattice information from X-ray diffraction would be useful for determining them.
 
-![image](https://github.com/user-attachments/assets/78589c1e-a285-4b33-9a3f-351f09152c40)
+Then, you need information about how we generate the unit cells filling the images. `x_off` and `y_off` define the x and y coordinates of the upper left vertex of the first unit cell (the top left unit cell) in pixels. Then, unit cells will be repeated along the right, forming the first row of unit cells, with the column number defined by `col`. Then, a row of unit cells will be repeated downward, and the row number is defined by `row`. Sometimes, especially for van-der-waals materials, you need to put a lateral offset for each row to manifest stacking disorder or sliding. The variable `sliding` defines these lateral offsets for each row except the first, since the offsets are relative to the first row. 
 
-`TEM_analyzer` uses the lattice information you provide as the initial guess parameters for TEM image simulation. This cell inputs the lattice information, and you can check that the lattice information you provide is well matched with the lattice structure of the TEM image. `TEM_analyzer` only provides a rectangular unit cell. `x` and `y` are the lateral and vertical lattice parameters of the unit cell, respectively, in Angstroms. `x_off` and `y_off` are x and y coordinates of the lattice point of the upper left unit cell in pixels. Lattice points are defined as the upper left corner of each unit cell. Note that the x coordinate increases from left to right and the y coordinate increases from top to bottom. `len_pix ` is the length of one pixel in Angstroms. `row` and `col` are the number of rows and columns of the unit cell in the TEM image. `sliding` is for the unexpected displacement of the rows with respec to the first row. 
-
-This cell outputs three features. The first one shows you the TEM image with the unit cell grid drawn based on the inputs you provide, as follows. 
-
-![image](https://github.com/user-attachments/assets/f630a477-cfd4-4980-8312-ba13d2bb4f3b)
-
-You can check if the lattice information well describes the TEM image. The second one shows you each cell of the unit cell grid separately, allowing you to check them more carefully.
-
-![image](https://github.com/user-attachments/assets/faf58437-a32e-4d75-acef-346fac924abe)
-
-The last output utilizes the notebook interactive widget. It shows the average cell of the unit cell grid (left), horizontal intensity scatter (middle), and the vertical intensity scanner (right), with the manipulators on top, as follows.
-
-![image](https://github.com/user-attachments/assets/39197dab-7247-42b0-9908-7fa224968937)
-
-As you tune the horizon and vertical manipulator, the red and blue lines on the left figure move, respectively. The middle and right figures show the intensity profile of the red and blue lines, respectively. You can check the overall intensity of each atom. You will need the information to input the initial guess of atomic intensity. 
+   
 
 ### 5. Atomic positions generator
 

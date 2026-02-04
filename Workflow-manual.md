@@ -44,7 +44,7 @@ Here, you will make the dictionary `Atom_positions_dic` by simply putting lists 
 
 <img width="781" height="246" alt="image" src="https://github.com/user-attachments/assets/412308b1-a25e-4390-9f49-3f083a0136e1" />
 
-Here, atomic positions in the unit cell you input in the previous cell could be modified using peak finders. For the peak finding, `skimage.feature.peak_local_max` will be used. Peaks will be found in the square neighborhood of the original atomic positions, and the sizes of the neighborhood will be determined by `peak_finder_pad_size_list` for each atom in the unit cell. The edge sizes of each square neighborhood for each atom would be `2*np.array(peak_finder_pad_size_list) + 1` in pixels. If the neighborhood area is too small or the peak is not well defined, the peaks wouldn't be found, and the original atomic positions would be preserved. If you think the peak finder is picking the wrong peak for specific atoms, you can set the elements of `peak_finder_pad_size_list` minimally to 1, so that the peak finder cannot find the peaks, and the original positions are preserved. The modified coordinates will appear as markers on the unit cell image.
+Here, atomic positions in the unit cell you input in the previous cell could be modified using peak finders. For the peak finding, `skimage.feature.peak_local_max` will be used. Peaks will be found in the square neighborhood of the original atomic positions, and the sizes of the neighborhood will be determined by `peak_finder_pad_size_list` for each atom in the unit cell. The edge sizes of each square neighborhood for each atom would be `2*np.array(peak_finder_pad_size_list) + 1` in pixels. If the neighborhood area is too small or the peak is not well defined, the peaks wouldn't be found, and the original atomic positions would be preserved. If you think the peak finder is picking the wrong peak for specific atoms, you can set the elements of `peak_finder_pad_size_list` minimally to 1, so that the peak finder cannot find the peaks, and the original positions are preserved. The modified coordinates will appear as markers on the unit cell image. And you could see whether the peak finder found the peak for each atom or not by the `non counts` printed out.
 
 ### 8. Parameter setting for unit cell optimization
 
@@ -72,19 +72,17 @@ The results of atomic positions and Gaussian parameters for each atom will be in
 
 Based on the optimized unit cell parameters, the atomic coordinates and Gaussian parameters of each atom in the target TEM image will be generated and stored in `positions` and `params`, respectively. The TEM image will appear with the position markers for a sanity check. The loss between the experimental TEM image and the simulated TEM image produced by `positions` and `params` will also show up.
 
-### 11. Lattice correction
+### 12. Lattice correction
 
 <img width="754" height="412" alt="image" src="https://github.com/user-attachments/assets/c90a92f8-f146-42ee-82de-a6ede76e95cc" />
 
 In the case that the TEM image is not perfectly periodic and has some disorder, this cell corrects the lattice points using the peak finder. You should choose the anchor atom, which shows the highest intensity and a clear peak structure by setting `anchor_atom`. The peak finder will search for atomic coordinates in the neighborhood of the previously stored coordinates in `positions`. The size of the square neighborhood will be determined by `anchor_atom_pad` in the same manner as in **Initialize atomic positions with peak finder unit cell**. The corrected lattices will be stored in `lattices_c`, and corrected positions based on `lattices_c` will be stored in `positions_c`. For a sanity check, the TEM image with position markers for the anchor atom and the TEM image with atomic position markers will be displayed. And the loss from these corrected positions will also appear, which is mostly smaller than the loss printed in the previous cell. 
 
-### 11. Free atom optimization results
+### 13. Position correction with peak finder
 
-![image](https://github.com/user-attachments/assets/7c264429-2fc9-4ba1-91dd-35d3a56fe6fa)
+<img width="701" height="567" alt="image" src="https://github.com/user-attachments/assets/44ce8cc1-efd4-44c6-84b6-fecc32f0e1a6" />
 
-This cell takes inputs of the file names for the saved parameters and outputs the TEM image with position markers, whose positions have been optimized through the free atom optimization, as well as the given TEM image and simulated TEM image. The output looks like:
-
-![image](https://github.com/user-attachments/assets/c2f5fc5e-7fbd-4d34-9edf-3d573b88deb8)
+As the positions in the unit cell were corrected by the peak finder in **Initialize atomic positions with peak finder unit cell**, the same thing will happen, and the corrected positions will be stored in `positions_peak`. If the peak finder couldn't find the peak for some atoms, the previous atomic positions, i.e., `positions_c`, will be preserved. non counts will be printed out for each atom type, so you can check how many atoms the peak finder couldn't find the peaks for. The loss from `positions_peak` will also be printed out. If the peak finder selects many wrong peaks, the loss could increase. In this case, you can deliberately set the pad size in `peak_finder_pad_size_list` smaller so the peak finder couldn't find the peak, and the previous positions are preserved. For a sanity check, the TEM image with the position markers from `positions_peak` will be shown.
 
 ### 12. Cutting boundary row or col
 

@@ -50,23 +50,13 @@ Here, atomic positions in the unit cell you input in the previous cell could be 
 
 <img width="766" height="320" alt="image" src="https://github.com/user-attachments/assets/8ed93bd9-2033-4373-bf97-39dedbace216" />
 
-Here, the pad sizes and initial amplitudes, x width, y width, and theta for ellipsoidal Gaussian functions, are determined for each atom to be optimized. The pad sizes are determined by `pad_size_list` in exactly the same way as `peak_finder_pad_size_list` in the previous cell. The pad sizes should be large enough to cover the tails of the atomic intensities. #Unit cell investigator could be useful to determine these initial parameters.
+Here, the pad sizes and initial amplitudes, x width, y width, and theta for ellipsoidal Gaussian functions, are determined for each atom to be optimized. The pad sizes are determined by `pad_size_list` in exactly the same way as `peak_finder_pad_size_list` in the previous cell. The pad sizes should be large enough to cover the tails of the atomic intensities. **Unit cell investigator** could be useful to determine these initial parameters.
 
-### 8. Lattice optimization results
+### 9. Unit cell optimization
 
-![image](https://github.com/user-attachments/assets/24dd6256-d4fa-41d6-9283-2f62a768ae03)
+<img width="941" height="729" alt="image" src="https://github.com/user-attachments/assets/604bb8b8-2677-4dc8-bb2c-eb6fcb7306af" />
 
-This cell will output the results of lattice optimization based on the saved information. Input file names for the saved parameters. First, it will print and save the lattice information as follows.
-
-![image](https://github.com/user-attachments/assets/f712c63d-f1ef-4c07-8e74-0c962d56fcec)
-
-Second, it will output the TEM image with the position markers based on the optimization. 
-
-![image](https://github.com/user-attachments/assets/a01ca740-104d-4f3a-985c-280129edcfda)
-
-Lastly, it will output the TEM image without a marker and the simulated image, which is a result of the optimization, for the comparison.
-
-![image](https://github.com/user-attachments/assets/9b2c41d2-1891-4433-bf21-f2ad8d8db646)
+Here, optimization will be conducted using the gradient descent method. The target is the experimental unit cell image; the optimized unit cell will be simulated, and the MSE between them will be calculated as the loss; then, gradient descent will be used to minimize the loss. You can define the iteration numbers and learning rate in a conventional manner. You can fix some Gaussian parameters for some atoms using `Fixed_params`. `Max_position_modul` defines the maximum possible modulation of the atomic positions by this optimization. If you trust the initialized atomic positions by the peak finder in **Initialize atomic positions with peak finder unit cell** or the ones you manually chose in **Atomic positions in unit cell setting**, you can set this value minimally to 0.5 pixels. If you trust this optimization, you can use a larger value, such as 2 pixels, depending on the TEM image's resolution.
 
 ### 8. Lattice optimization unit cell simulation
 

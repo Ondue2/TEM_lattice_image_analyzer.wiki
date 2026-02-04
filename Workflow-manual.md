@@ -26,7 +26,9 @@ You need to define a lattice to generate the initial optimization parameters. A 
 
 Then, you need information about how we generate the unit cells filling the images. `x_off` and `y_off` define the x and y coordinates of the upper left vertex of the first unit cell (the top left unit cell) in pixels. Then, unit cells will be repeated to the right, forming the first row, with the column number defined by `col`. Then, a row of unit cells will be repeated downward, and the row number is defined by `row`. Sometimes, especially for van-der-waals materials, you need to put a lateral offset for each row to manifest stacking disorder or sliding. The variable `sliding` defines these lateral offsets for each row except the first, since the offsets are relative to the first row. All generated unit cells will appear as a grid in the TEM image.
 
-To check that the generated unit cells well capture the periodicity of the TEM image, you will look into the intensities of the specified regions of each unit cell. The specified region should capture a landmark, such as the highest-intensity atom. If unit cells well capture the periodicity, intensity should be overlapped. `x_look`, `y_look`, `width_look`, and `height_look` define the x and y coordinates of the upper left vertex and width and height of the specified region, respectively, in pixels. Peak positions of the intensities for each unit cell will also be printed out (if overlapped, peak positions should be the same across all unit cells), as well as the intensity plot of each unit cell. The peak finding will be conducted using `scipy.signal.find_peaks`.
+To check that the generated unit cells well capture the periodicity of the TEM image, you will look into the intensities of the specified regions of each unit cell. The specified region should capture a landmark, such as the highest-intensity atom. If unit cells well capture the periodicity, intensity should be overlapped. `x_look`, `y_look`, `width_look`, and `height_look` define the x and y coordinates of the upper left vertex and width and height of the specified region, respectively, in pixels. Peak positions of the intensities for each unit cell will also be printed ou![image](https://github.com/user-attachments/assets/4f68a01a-8f67-4d57-b577-40c9247e1b03)
+
+Here, we found the unexpected atomic position shift (the green circles)!t (if overlapped, peak positions should be the same across all unit cells), as well as the intensity plot of each unit cell. The peak finding will be conducted using `scipy.signal.find_peaks`.
 
 ### 5. Unit cell investigator
 
@@ -66,11 +68,11 @@ This cell will output the optimized simulated unit cell and the experimental uni
 
 The results of atomic positions and Gaussian parameters for each atom will be included in `uc_result_dic`.
 
-### 9. Parameter initialization for free atom optimization
+### 11. Position generator
 
-![image](https://github.com/user-attachments/assets/f2941109-e58e-4345-8be6-7fdaa0bad5de)
+<img width="919" height="402" alt="image" src="https://github.com/user-attachments/assets/6ec5942c-c850-4a24-b7dd-a2b198acdd39" />
 
-In the following cell of free atom optimization, atomic coordinates, Gaussian amplitudes, and widths will be optimized separately. This cell initializes the parameters to the values you got from the lattice optimization. Input the file names for the saved parameters optimized by the lattice optimization.
+Based on the optimized unit cell parameters, the atomic coordinates and Gaussian parameters of each atom in the target TEM image will be generated and stored in `positions` and `params`, respectively. The TEM image will appear with the position markers for a sanity check. The loss between the experimental TEM image and the simulated TEM image produced by `positions` and `params` will also show up.
 
 ### 10. Free atom optimization
 

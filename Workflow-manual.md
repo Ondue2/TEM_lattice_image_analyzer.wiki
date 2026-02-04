@@ -1,3 +1,5 @@
+Please see [here](https://github.com/Ondue2/TEM_lattice_image_analyzer/wiki/Variable-dictionary) for detailed information on variables.
+
 ### 1. Import modules
 
 <img width="756" height="261" alt="image" src="https://github.com/user-attachments/assets/c3df0abb-dae8-4114-bf9d-37b1d2451a90" />

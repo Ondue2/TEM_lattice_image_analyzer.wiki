@@ -26,9 +26,7 @@ You need to define a lattice to generate the initial optimization parameters. A 
 
 Then, you need information about how we generate the unit cells filling the images. `x_off` and `y_off` define the x and y coordinates of the upper left vertex of the first unit cell (the top left unit cell) in pixels. Then, unit cells will be repeated to the right, forming the first row, with the column number defined by `col`. Then, a row of unit cells will be repeated downward, and the row number is defined by `row`. Sometimes, especially for van-der-waals materials, you need to put a lateral offset for each row to manifest stacking disorder or sliding. The variable `sliding` defines these lateral offsets for each row except the first, since the offsets are relative to the first row. All generated unit cells will appear as a grid in the TEM image.
 
-To check that the generated unit cells well capture the periodicity of the TEM image, you will look into the intensities of the specified regions of each unit cell. The specified region should capture a landmark, such as the highest-intensity atom. If unit cells well capture the periodicity, intensity should be overlapped. `x_look`, `y_look`, `width_look`, and `height_look` define the x and y coordinates of the upper left vertex and width and height of the specified region, respectively, in pixels. Peak positions of the intensities for each unit cell will also be printed ou![image](https://github.com/user-attachments/assets/4f68a01a-8f67-4d57-b577-40c9247e1b03)
-
-Here, we found the unexpected atomic position shift (the green circles)!t (if overlapped, peak positions should be the same across all unit cells), as well as the intensity plot of each unit cell. The peak finding will be conducted using `scipy.signal.find_peaks`.
+To check that the generated unit cells well capture the periodicity of the TEM image, you will look into the intensities of the specified regions of each unit cell. The specified region should capture a landmark, such as the highest-intensity atom. If unit cells well capture the periodicity, intensity should be overlapped. `x_look`, `y_look`, `width_look`, and `height_look` define the x and y coordinates of the upper left vertex and width and height of the specified region, respectively, in pixels. Peak positions of the intensities for each unit cell will also be printed out.
 
 ### 5. Unit cell investigator
 
@@ -74,15 +72,11 @@ The results of atomic positions and Gaussian parameters for each atom will be in
 
 Based on the optimized unit cell parameters, the atomic coordinates and Gaussian parameters of each atom in the target TEM image will be generated and stored in `positions` and `params`, respectively. The TEM image will appear with the position markers for a sanity check. The loss between the experimental TEM image and the simulated TEM image produced by `positions` and `params` will also show up.
 
-### 10. Free atom optimization
+### 11. Lattice correction
 
-This cell optimizes atomic coordinates, Gaussian amplitudes, and Gaussian widths separately. The coordinate information will be saved in `positions_file_name`, and the Gaussian amplitude and widths will be saved in `params_file_name`. The hyperparameters `num_epoch`, `num_amp`, and `num_posit` are almost the same as those in lattice optimization. Here, optimized positions are the positions of every single atom instead of the lattice parameters, and the optimized amplitudes are the amplitude and width of every single atom. See also the comments on `gamma` in the notebook.
+<img width="754" height="412" alt="image" src="https://github.com/user-attachments/assets/c90a92f8-f146-42ee-82de-a6ede76e95cc" />
 
-The output will show the loss history similar to the output of lattice optimization as follows.
-
-![image](https://github.com/user-attachments/assets/b9cddaa3-ba84-4174-9da7-bb2a02590092)
-
-You should see a significant decrease in loss as you move to the free atom optimization from the lattice optimization. Here, there are three losses. One is the current_loss_data, which is the RMS error between the TEM image and the simulated TEM image. Parameter regulation indicates how different the Gaussian amplitude and width are from the values obtained by the lattice optimization, which is scaled by the hyperparameter `reg_params`. Position regulation indicates how different the atomic coordinates are from the values obtained by the lattice optimization, which is scaled by the hyperparameter `reg_posits`. The total loss is the sum of three losses, and the program tries to reduce the total loss. That means, if `reg_params` and `reg_posits` are large, the program tries to keep the atomic coordinates and Gaussian parameters close to the values obtained by the lattice optimization. This helps with the stability of the optimization at the initial iteration. 
+In the case that the TEM image is not perfectly periodic and has some disorder, this cell corrects the lattice points using the peak finder. You should choose the anchor atom, which shows the highest intensity and a clear peak structure by setting `anchor_atom`. The peak finder will search for atomic coordinates in the neighborhood of the previously stored coordinates in `positions`. The size of the square neighborhood will be determined by `anchor_atom_pad` in the same manner as in **Initialize atomic positions with peak finder unit cell**. The corrected lattices will be stored in `lattices_c`, and corrected positions based on `lattices_c` will be stored in `positions_c`. For a sanity check, the TEM image with position markers for the anchor atom and the TEM image with atomic position markers will be displayed. And the loss from these corrected positions will also appear, which is mostly smaller than the loss printed in the previous cell. 
 
 ### 11. Free atom optimization results
 

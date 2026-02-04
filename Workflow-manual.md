@@ -10,19 +10,15 @@ All data will be saved in the directory `base_dir,` and all file names will incl
 
 <img width="753" height="171" alt="image" src="https://github.com/user-attachments/assets/e9a12ab5-b1b1-4f29-9adb-5c1098b8b3c3" />
 
-Then, you will need to import TEM images. `HyperSpy` is a good module supporting .dm4 or .tif files, but you can use other modules. Eventually, you will need to assign a 2d numpy array (HxW) image to `TEM_array`.
+Then, you will need to import TEM images. `HyperSpy` is a good module supporting .dm4 or .tif files, but you can use other modules. Eventually, you will need to assign a 2d numpy array image (HxW) to `TEM_array`.
 
-### 3. Image rotation, crop, normalization, noise threshold
+### 3. Image preprocessing
 
-![image](https://github.com/user-attachments/assets/eba8a71a-8a21-4319-a13d-1e3cb243bd15)
+<img width="849" height="403" alt="image" src="https://github.com/user-attachments/assets/b69c8dcc-5bb6-4933-b3ba-f37f5598ce6c" />
 
-This cell is to preprocess the image. You can adjust `rotate_angle` to rotate the TEM image so that the unit cells in your TEM image are well aligned. You can crop the image using `up`, `down`, `left`, and `right`. `low_intensity_threshold` defines the threshold intensity in ratio to the maximum intensity of the image, below which all signals are removed. Setting the threshold helps remove the background signal, so keep the Gaussian function from spreading out. `normalized_maximum_intensity` normalizes the maximum intensity of the image to the value. The cell will output two figures. One shows how the image is rotated and cropped, as follows.
+And you might want to preprocess the image to make it easier to handle. You can rotate the image by assigning a finite angle to `rotate_angle`. You can also crop the image by setting the parameters of `x`, `y`, `width`, and `height`. The cropped image will be `TEM_array[y:y+height, x:x+width]`. You can also normalize image intensity by setting the maximum image intensity, and you can cut off intensity smaller than some threshold by setting `normalized_maximum_intensity` and `low_intensity_threshold`. The 2d numpy array of the processed image will be assigned to `im_analyzed`, and the tensor of it will be assigned to `tf_im_analyzed`. The processed image will show up for checking.
 
-![image](https://github.com/user-attachments/assets/de04ce7a-717d-40c7-b705-c1e6c2f132f2)
 
-The second shows the rotated and cropped image, after applying the threshold, as follows.
-
-![image](https://github.com/user-attachments/assets/1900a925-84e6-4d6b-9067-8aa7da453c52)
 
 ### 4. Lattice positions generator and intensity investigator
 

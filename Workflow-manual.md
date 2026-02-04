@@ -10,13 +10,13 @@ All data will be saved in the directory `base_dir,` and all file names will incl
 
 <img width="753" height="171" alt="image" src="https://github.com/user-attachments/assets/e9a12ab5-b1b1-4f29-9adb-5c1098b8b3c3" />
 
-Then, you will need to import TEM images. `HyperSpy` is a good module supporting .dm4 or .tif files, but you can use other modules. Eventually, you will need to assign a 2d numpy array image (HxW) to `TEM_array`.
+Then, you will need to import TEM images. `HyperSpy` is a good module supporting .dm4 or .tif files, but you can use other modules. Eventually, you will need to assign a 2d numpy array image (HxW) to `TEM_array`. The imported TEM image will appear as an output.
 
 ### 3. Image preprocessing
 
 <img width="849" height="403" alt="image" src="https://github.com/user-attachments/assets/b69c8dcc-5bb6-4933-b3ba-f37f5598ce6c" />
 
-And you might want to preprocess the image to make it easier to handle. You can rotate the image by assigning a finite angle to `rotate_angle`. The image rotation will be conducted using `scipy.ndimage.rotate`. You can also crop the image by setting the parameters of `x`, `y`, `width`, and `height`. The cropped image will be `TEM_array[y:y+height, x:x+width]`. You can also normalize image intensity by setting the maximum image intensity, and you can cut off intensity smaller than some threshold by setting `normalized_maximum_intensity` and `low_intensity_threshold`. The 2d numpy array of the processed image will be assigned to `im_analyzed`, and the tensor of it will be assigned to `tf_im_analyzed`. The processed image will show up for checking.
+And you might want to preprocess the image to make it easier to handle. You can rotate the image by assigning a finite angle to `rotate_angle`. The image rotation will be conducted using `scipy.ndimage.rotate`. You can also crop the image by setting the parameters of `x`, `y`, `width`, and `height`. The cropped image will be `TEM_array[y:y+height, x:x+width]`. You can also normalize image intensity by setting the maximum image intensity, and you can cut off intensity smaller than some threshold by setting `normalized_maximum_intensity` and `low_intensity_threshold`. The 2d numpy array of the processed image will be assigned to `im_analyzed`, and the tensor of it will be assigned to `tf_im_analyzed`. The processed image will show up for checking. The original image with the red box of cropping boundaries will also appear as a reference.
 
 ### 4. Lattice parameter setting and check
 
@@ -26,7 +26,7 @@ You need to define a lattice to generate the initial optimization parameters. A 
 
 Then, you need information about how we generate the unit cells filling the images. `x_off` and `y_off` define the x and y coordinates of the upper left vertex of the first unit cell (the top left unit cell) in pixels. Then, unit cells will be repeated to the right, forming the first row, with the column number defined by `col`. Then, a row of unit cells will be repeated downward, and the row number is defined by `row`. Sometimes, especially for van-der-waals materials, you need to put a lateral offset for each row to manifest stacking disorder or sliding. The variable `sliding` defines these lateral offsets for each row except the first, since the offsets are relative to the first row. All generated unit cells will appear as a grid in the TEM image.
 
-To check that the generated unit cells well capture the periodicity of the TEM image, you will look into the intensities of the specified regions of each unit cell. The specified region should capture a landmark, such as the highest-intensity atom. If unit cells well capture the periodicity, intensity should be overlapped. `x_look`, `y_look`, `width_look`, and `height_look` define the x and y coordinates of the upper left vertex and width and height of the specified region, respectively, in pixels. Peak positions of the intensities for each unit cell will also be printed out (if overlapped, peak positions should be the same across all unit cells). The peak finding will be conducted using `scipy.signal.find_peaks`.
+To check that the generated unit cells well capture the periodicity of the TEM image, you will look into the intensities of the specified regions of each unit cell. The specified region should capture a landmark, such as the highest-intensity atom. If unit cells well capture the periodicity, intensity should be overlapped. `x_look`, `y_look`, `width_look`, and `height_look` define the x and y coordinates of the upper left vertex and width and height of the specified region, respectively, in pixels. Peak positions of the intensities for each unit cell will also be printed out (if overlapped, peak positions should be the same across all unit cells), as well as the intensity plot of each unit cell. The peak finding will be conducted using `scipy.signal.find_peaks`.
 
 ### 5. Unit cell investigator
 
@@ -44,7 +44,7 @@ Here, you will make the dictionary `Atom_positions_dic` by simply putting lists 
 
 <img width="781" height="246" alt="image" src="https://github.com/user-attachments/assets/412308b1-a25e-4390-9f49-3f083a0136e1" />
 
-Here, atomic positions in the unit cell you input in the previous cell could be modified using peak finders. For the peak finding, `skimage.feature.peak_local_max` will be used. Peaks will be found in the square neighborhood of the original atomic positions, and the sizes of the neighborhood will be determined by `peak_finder_pad_size_list` for each atom in the unit cell. The edge sizes of each square neighborhood for each atom would be `2*np.array(peak_finder_pad_size_list) + 1` in pixels. If the neighborhood area is too small or the peak is not well defined, the peaks wouldn't be found, and the original atomic positions would be preserved. If you think the peak finder is picking the wrong peak for specific atoms, you can set the elements of `peak_finder_pad_size_list` minimally to 1, so that the peak finder cannot find the peaks, and the original positions are preserved.
+Here, atomic positions in the unit cell you input in the previous cell could be modified using peak finders. For the peak finding, `skimage.feature.peak_local_max` will be used. Peaks will be found in the square neighborhood of the original atomic positions, and the sizes of the neighborhood will be determined by `peak_finder_pad_size_list` for each atom in the unit cell. The edge sizes of each square neighborhood for each atom would be `2*np.array(peak_finder_pad_size_list) + 1` in pixels. If the neighborhood area is too small or the peak is not well defined, the peaks wouldn't be found, and the original atomic positions would be preserved. If you think the peak finder is picking the wrong peak for specific atoms, you can set the elements of `peak_finder_pad_size_list` minimally to 1, so that the peak finder cannot find the peaks, and the original positions are preserved. The modified coordinates will appear as markers on the unit cell image.
 
 ### 8. Parameter setting for unit cell optimization
 
@@ -56,15 +56,15 @@ Here, the pad sizes and initial amplitudes, x width, y width, and theta for elli
 
 <img width="941" height="729" alt="image" src="https://github.com/user-attachments/assets/604bb8b8-2677-4dc8-bb2c-eb6fcb7306af" />
 
-Here, optimization will be conducted using the gradient descent method. The target is the experimental unit cell image; the optimized unit cell will be simulated, and the MSE between them will be calculated as the loss; then, gradient descent will be used to minimize the loss. You can define the iteration numbers and learning rate in a conventional manner. You can fix some Gaussian parameters for some atoms using `Fixed_params`. `Max_position_modul` defines the maximum possible modulation of the atomic positions by this optimization. If you trust the initialized atomic positions by the peak finder in **Initialize atomic positions with peak finder unit cell** or the ones you manually chose in **Atomic positions in unit cell setting**, you can set this value minimally to 0.5 pixels. If you trust this optimization, you can use a larger value, such as 2 pixels, depending on the TEM image's resolution.
+Here, optimization will be conducted using the gradient descent method. The target is the experimental unit cell image; the optimized unit cell will be simulated, and the MSE between them will be calculated as the loss; then, gradient descent will be used to minimize the loss. You can define the iteration numbers and learning rate in a conventional manner. You can fix some Gaussian parameters for some atoms using `Fixed_params`. `Max_position_modul` defines the maximum possible modulation of the atomic positions by this optimization. If you trust the initialized atomic positions by the peak finder in **Initialize atomic positions with peak finder unit cell** or the ones you manually chose in **Atomic positions in unit cell setting**, you can set this value minimally to 0.5 pixels. If you trust this optimization, you can use a larger value, such as 2 pixels, depending on the TEM image's resolution. The current loss will be printed out regularly, depending on `print_num`, which defines the period of loss printing in the unit of iteration, and the loss evolution graph will also appear after all iterations are done.
 
-### 8. Lattice optimization unit cell simulation
+### 10. Unit cell optimization result
 
-This cell outputs the comparison between the unit cell drawn by the initial guess and the optimized parameters with position markers. It is useful to showcase the difference or symmetry breaking caught by the optimization process. Here is the example.
+<img width="942" height="589" alt="image" src="https://github.com/user-attachments/assets/0a780ea6-1ad4-485f-9383-4399021c6f1f" />
 
-![image](https://github.com/user-attachments/assets/4f68a01a-8f67-4d57-b577-40c9247e1b03)
+This cell will output the optimized simulated unit cell and the experimental unit cell for comparison. The image of the experimental unit cell with the position markers generated by the optimized positions will also be provided. Importantly, by running this cell, you will import saved optimized parameters, so that you can restart optimization at the save point. If you want to initialize parameters, run **Parameter setting for unit cell optimization**. 
 
-Here, we found the unexpected atomic position shift (the green circles)!
+The results of atomic positions and Gaussian parameters for each atom will be included in `uc_result_dic`.
 
 ### 9. Parameter initialization for free atom optimization
 

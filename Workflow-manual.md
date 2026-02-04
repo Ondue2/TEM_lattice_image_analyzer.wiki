@@ -46,17 +46,11 @@ Here, you will make the dictionary `Atom_positions_dic` by simply putting lists 
 
 Here, atomic positions in the unit cell you input in the previous cell could be modified using peak finders. For the peak finding, `skimage.feature.peak_local_max` will be used. Peaks will be found in the square neighborhood of the original atomic positions, and the sizes of the neighborhood will be determined by `peak_finder_pad_size_list` for each atom in the unit cell. The edge sizes of each square neighborhood for each atom would be `2*np.array(peak_finder_pad_size_list) + 1` in pixels. If the neighborhood area is too small or the peak is not well defined, the peaks wouldn't be found, and the original atomic positions would be preserved. If you think the peak finder is picking the wrong peak for specific atoms, you can set the elements of `peak_finder_pad_size_list` minimally to 1, so that the peak finder cannot find the peaks, and the original positions are preserved.
 
-### 8. Lattice optimization
+### 8. Parameter setting for unit cell optimization
 
-![image](https://github.com/user-attachments/assets/32ab8aae-737c-4f6b-abb1-6e6134eca28b)
+<img width="766" height="320" alt="image" src="https://github.com/user-attachments/assets/8ed93bd9-2033-4373-bf97-39dedbace216" />
 
-Lattice optimization cell conducts the fitting of the TEM image and optimizes the lattice parameters. The optimized lattice parameters and the Gaussian function parameters will be saved with the file names assigned to `lattice_atom_positions_file_name` and `params_init_file_name`, respectively. The atomic coordinates for every single atom and corresponding Gaussian function parameters will also be generated for future optimization and will be saved with the file names assigned to `every_positions_init_file_name` and `every_params_init_file_name`, respectively. You can also specify the file name for the loss data with `loss_file_name`.
-
-Lattice optimization will optimize the position information, like lattice constants or atomic coordinates, and the amplitude information, like Gaussian amplitude and width, separately. `num_amp` is the number of iterations for amplitude information in a set. `num_posit` is the number of iterations for position information in a set. For example, if `num_amp` = 2, and `num_posit` = 3, the program conducts the amplitude optimization 2 times and subsequently conducts the position optimization 3 times, compositing to a set. `num_epoch` is the number of sets that will be iterated. For amplitude optimization, the Adam optimizer will be used, and `learning_rate` is the rate for the Adam optimizer. For position optimization, you can choose what kind of position information should be updated. If you want to update the lattice constants and sliding, make `lattices_update` True. If you want to update atomic coordinates in the unit cell, make `positions_update` True. 
-
-The output of this cell will give the track of the loss decrease as shown in the printed forms and graph, as follows.
-
-![image](https://github.com/user-attachments/assets/685ae7ad-895f-4ce7-8ae4-d30a3df17855)
+Here, the pad sizes and initial amplitudes, x width, y width, and theta for ellipsoidal Gaussian functions, are determined for each atom to be optimized. The pad sizes are determined by `pad_size_list` in exactly the same way as `peak_finder_pad_size_list` in the previous cell. The pad sizes should be large enough to cover the tails of the atomic intensities. #Unit cell investigator could be useful to determine these initial parameters.
 
 ### 8. Lattice optimization results
 

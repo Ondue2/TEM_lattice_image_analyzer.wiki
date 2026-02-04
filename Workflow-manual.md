@@ -84,17 +84,15 @@ In the case that the TEM image is not perfectly periodic and has some disorder, 
 
 As the positions in the unit cell were corrected by the peak finder in **Initialize atomic positions with peak finder unit cell**, the same thing will happen, and the corrected positions will be stored in `positions_peak`. If the peak finder couldn't find the peak for some atoms, the previous atomic positions, i.e., `positions_c`, will be preserved. non counts will be printed out for each atom type, so you can check how many atoms the peak finder couldn't find the peaks for. The loss from `positions_peak` will also be printed out. If the peak finder selects many wrong peaks, the loss could increase. In this case, you can deliberately set the pad size in `peak_finder_pad_size_list` smaller so the peak finder couldn't find the peak, and the previous positions are preserved. For a sanity check, the TEM image with the position markers from `positions_peak` will be shown.
 
-### 12. Cutting boundary row or col
+### 14. Free atom optimization
 
-![image](https://github.com/user-attachments/assets/cf8561a5-1bf6-4d78-8eb0-652e320b747b)
+<img width="615" height="710" alt="image" src="https://github.com/user-attachments/assets/7ab7ffb6-08f4-47ea-9904-73ca7948fc77" />
 
-Sometimes, the fitting at image boundaries is not good. You can cut rows or columns. If you input cut_row = _n_, then the uppermost and downmost _n_ rows will be removed symmetrically. If you input cut_col = _n_, then the leftmost and rightmost _n_ columns will be removed symmetrically. This cell will output the same images as the cell `Free atom optimization results`, but with cut images. The following output is with `cut_row` = 1 and `cut_col` = 3.
-
-![image](https://github.com/user-attachments/assets/3121dc32-786f-49da-ab24-4489b9d0c86b)
+A very similar thing happens in this cell to what happens in **Unit cell optimization**, but here, the atomic positions and Gaussian parameters for every single atom in the TEM image will be optimized. 
 
 ### 13. Average and standard deviation of Gaussian parameters
 
-![image](https://github.com/user-attachments/assets/48784c68-887e-4dbc-95f1-951cdb9bebfb)
+Free atom optimization
 
 This cell outputs the average Gaussian amplitudes and widths for each atom, along with their standard deviations. You can designate the directory where the output is saved. Here is the example. 
 

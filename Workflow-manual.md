@@ -1,18 +1,16 @@
-This manual provides instructions for each cell of `TEM_analyzer`. You can run the cells with the provided image (TEM image of Fe<sub>3</sub>GaTe<sub>2</sub> single crystal) and parameters as a tutorial.
-
 ### 1. Import modules
 
 <img width="756" height="261" alt="image" src="https://github.com/user-attachments/assets/c3df0abb-dae8-4114-bf9d-37b1d2451a90" />
 
-You will need `Python 3`, `Numpy`, `Matplotlib`, and `TensorFlow` for basic numerical operations, plotting, and optimization. You will also need `ipywidgets` to support some interactive features. `tools_v2` is a package of useful functions, which requires `SciPy` and `scikit-image` to import. `Gaussian_functions_v2` is a package of a TEM image simulator using Gaussian functions. `loss_functions` is a package of functions calculating losses for optimization.
+First, you will need to import modules. You will need `Python 3`, `Numpy`, `Matplotlib`, and `TensorFlow` for basic numerical operations, plotting, and optimization. You will also need `ipywidgets` to support some interactive features. `tools_v2` is a package of useful functions, which requires `SciPy` and `scikit-image` to import. `Gaussian_functions_v2` is a package of TEM image simulators using Gaussian functions. `loss_functions` is a package of functions calculating losses for optimization.
 
-All data will be saved in the directory `base_dir,` and all file names will include _` sample` at the end of the file name before its extension, which helps you identify files.
+All data will be saved in the directory `base_dir,` and all file names will include "_` sample`" at the end of the file name before its extension, which helps you identify files.
 
 ### 2. Import TEM images
 
-![image](https://github.com/user-attachments/assets/21212d92-d437-4505-a26a-198dbcde2b31)
+<img width="753" height="171" alt="image" src="https://github.com/user-attachments/assets/e9a12ab5-b1b1-4f29-9adb-5c1098b8b3c3" />
 
-This cell is to upload TEM images. TEM images should be in `base_dir`. You may want to use another module to import your TEM images. But the image should eventually be assigned to `TEM_array` as an array.
+Then, you will need to import TEM images. `HyperSpy` is a good module supporting .dm4 or .tif files, but you can use other modules. Eventually, you will need to assign a 2d numpy array (HxW) image to `TEM_array`.
 
 ### 3. Image rotation, crop, normalization, noise threshold
 

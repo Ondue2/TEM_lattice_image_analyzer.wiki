@@ -34,15 +34,11 @@ To check that the generated unit cells well capture the periodicity of the TEM i
 
 By running this cell, you can investigate the intensity peak widths and intensities of each atom in the unit cell interactively. 
 
-![image](https://github.com/user-attachments/assets/84d0afc1-d16c-4d48-b7fd-2b9147d725fb)
+### 6. Atomic positions in unit cell setting
 
-### 6. Positions generator
+<img width="838" height="345" alt="image" src="https://github.com/user-attachments/assets/554082ed-4285-445e-be4b-d716953abfc8" />
 
-![image](https://github.com/user-attachments/assets/fcd2a0de-0dd8-4164-8a1d-cd487ed3f436)
-
-The output of this code will generate the position of the parkers in the TEM image based on the lattice information you provided. You can check that the markers are well approximating the real positions. The output will look as follows.
-
-![image](https://github.com/user-attachments/assets/4f36b709-9329-4eec-859b-9f921d75474f)
+Here, you will make the dictionary `Atom_positions_dic` by simply putting lists of [x,y] coordinates for each atom in the unit cell. The coordinates will appear as markers on the unit cell image.
 
 7. Parameter initialization for lattice optimization
 

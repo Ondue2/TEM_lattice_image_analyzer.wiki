@@ -28,13 +28,11 @@ Then, you need information about how we generate the unit cells filling the imag
 
 To check that the generated unit cells well capture the periodicity of the TEM image, you will look into the intensities of the specified regions of each unit cell. The specified region should capture a landmark, such as the highest-intensity atom. If unit cells well capture the periodicity, intensity should be overlapped. `x_look`, `y_look`, `width_look`, and `height_look` define the x and y coordinates of the upper left vertex and width and height of the specified region, respectively, in pixels. Peak positions of the intensities for each unit cell will also be printed out (if overlapped, peak positions should be the same across all unit cells).
 
-   
+### 5. Unit cell investigator
 
-### 5. Atomic positions generator
+<img width="384" height="39" alt="image" src="https://github.com/user-attachments/assets/26ceaf10-d27a-44ea-bcf3-c58a831a4e74" />
 
-![image](https://github.com/user-attachments/assets/937e4dc5-c8f8-4cb9-8917-ed8e2ed55096)
-
-Here, you can put atomic coordinates in the unit cell as a dictionary into `Atom_positions_dic`. The unit is the ratio relative to the lattice constant of the unit cell of the TEM image. The output will show the coordinate markers in the unit cell of the TEM image, as follows.
+By running this cell, you can investigate the intensity peak widths and intensities of each atom in the unit cell interactively. 
 
 ![image](https://github.com/user-attachments/assets/84d0afc1-d16c-4d48-b7fd-2b9147d725fb)
 

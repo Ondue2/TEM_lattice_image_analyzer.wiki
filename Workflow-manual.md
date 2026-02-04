@@ -100,7 +100,7 @@ This cell will output the optimized simulated TEM image and the experimental TEM
 
 ### 16. Cutting boundary
 
-Usually, the optimization of boundary rows and columns is bad, so this cell allows you to cut the data. 
+Usually, the optimization of boundary rows and columns is bad, so this cell allows you to cut the boundary data. 
 
 ### 17. Dictionary generation
 

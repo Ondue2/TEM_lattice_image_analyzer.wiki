@@ -2,9 +2,11 @@ This manual provides instructions for each cell of `TEM_analyzer`. You can run t
 
 ### 1. Import modules
 
-![image](https://github.com/user-attachments/assets/e0eb7cc2-a4cd-43c2-9169-1cd542fcafed)
+<img width="756" height="261" alt="image" src="https://github.com/user-attachments/assets/c3df0abb-dae8-4114-bf9d-37b1d2451a90" />
 
-You will need **Python 3**, **numpy**, **matplotlib**, and **tensorflow**. And you will also need whatever module, depending on the file type of your TEM image. Here, the module is "hyperspy" for "*.dm4". The modules "tools", "Gaussian_functions", and "optimization" are internal modules to be used.
+You will need `Python 3`, `Numpy`, `Matplotlib`, and `TensorFlow` for basic numerical operations, plotting, and optimization. You will also need `ipywidgets` to support some interactive features. `tools_v2` is a package of useful functions, which requires `SciPy` and `scikit-image` to import. `Gaussian_functions_v2` is a package of a TEM image simulator using Gaussian functions. `loss_functions` is a package of functions calculating losses for optimization.
+
+All data will be saved in the directory `base_dir,` and all file names will include _` sample` at the end of the file name before its extension, which helps you identify files.
 
 ### 2. Import TEM images
 

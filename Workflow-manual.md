@@ -16,7 +16,7 @@ Then, you will need to import TEM images. `HyperSpy` is a good module supporting
 
 <img width="849" height="403" alt="image" src="https://github.com/user-attachments/assets/b69c8dcc-5bb6-4933-b3ba-f37f5598ce6c" />
 
-And you might want to preprocess the image to make it easier to handle. You can rotate the image by assigning a finite angle to `rotate_angle`. You can also crop the image by setting the parameters of `x`, `y`, `width`, and `height`. The cropped image will be `TEM_array[y:y+height, x:x+width]`. You can also normalize image intensity by setting the maximum image intensity, and you can cut off intensity smaller than some threshold by setting `normalized_maximum_intensity` and `low_intensity_threshold`. The 2d numpy array of the processed image will be assigned to `im_analyzed`, and the tensor of it will be assigned to `tf_im_analyzed`. The processed image will show up for checking.
+And you might want to preprocess the image to make it easier to handle. You can rotate the image by assigning a finite angle to `rotate_angle`. The image rotation will be conducted using `scipy.ndimage.rotate`. You can also crop the image by setting the parameters of `x`, `y`, `width`, and `height`. The cropped image will be `TEM_array[y:y+height, x:x+width]`. You can also normalize image intensity by setting the maximum image intensity, and you can cut off intensity smaller than some threshold by setting `normalized_maximum_intensity` and `low_intensity_threshold`. The 2d numpy array of the processed image will be assigned to `im_analyzed`, and the tensor of it will be assigned to `tf_im_analyzed`. The processed image will show up for checking.
 
 ### 4. Lattice parameter setting and check
 
@@ -26,7 +26,7 @@ You need to define a lattice to generate the initial optimization parameters. A 
 
 Then, you need information about how we generate the unit cells filling the images. `x_off` and `y_off` define the x and y coordinates of the upper left vertex of the first unit cell (the top left unit cell) in pixels. Then, unit cells will be repeated to the right, forming the first row, with the column number defined by `col`. Then, a row of unit cells will be repeated downward, and the row number is defined by `row`. Sometimes, especially for van-der-waals materials, you need to put a lateral offset for each row to manifest stacking disorder or sliding. The variable `sliding` defines these lateral offsets for each row except the first, since the offsets are relative to the first row. All generated unit cells will appear as a grid in the TEM image.
 
-To check that the generated unit cells well capture the periodicity of the TEM image, you will look into the intensities of the specified regions of each unit cell. The specified region should capture a landmark, such as the highest-intensity atom. If unit cells well capture the periodicity, intensity should be overlapped. `x_look`, `y_look`, `width_look`, and `height_look` define the x and y coordinates of the upper left vertex and width and height of the specified region, respectively, in pixels. Peak positions of the intensities for each unit cell will also be printed out (if overlapped, peak positions should be the same across all unit cells).
+To check that the generated unit cells well capture the periodicity of the TEM image, you will look into the intensities of the specified regions of each unit cell. The specified region should capture a landmark, such as the highest-intensity atom. If unit cells well capture the periodicity, intensity should be overlapped. `x_look`, `y_look`, `width_look`, and `height_look` define the x and y coordinates of the upper left vertex and width and height of the specified region, respectively, in pixels. Peak positions of the intensities for each unit cell will also be printed out (if overlapped, peak positions should be the same across all unit cells). The peak finding will be conducted using `scipy.signal.find_peaks`.
 
 ### 5. Unit cell investigator
 
@@ -40,13 +40,11 @@ By running this cell, you can investigate the intensity peak widths and intensit
 
 Here, you will make the dictionary `Atom_positions_dic` by simply putting lists of [x,y] coordinates for each atom in the unit cell. The coordinates will appear as markers on the unit cell image.
 
-7. Parameter initialization for lattice optimization
+### 7. Initialize atomic positions with peak finder unit cell
 
-![image](https://github.com/user-attachments/assets/aab50d00-1896-4734-a5af-58862820b4e0)
+<img width="781" height="246" alt="image" src="https://github.com/user-attachments/assets/412308b1-a25e-4390-9f49-3f083a0136e1" />
 
-This code is for the parameter initialization and hyperparameters for lattice optimization. In the following lattice optimization cell, the TEM image will be fitted, and the lattice constant and atomic positions in the unit cell, as well as corresponding Gaussian amplitudes and widths, will be optimized. Here, those parameters will be initialized based on the lattice information that you provided so far. If the optimization went wrong in the following lattice optimization cell, you can come back here to initialize parameters. 
-
-In `TEM_analyzer`, Gaussian fitting is only conducted within certain areas covering the images of atoms, since fitting the entire image is computationally expensive. The hyperparameter `pad_size_list` determines the fitting area for Gaussian fitting. `amplitude_pri` and `width_pri` specify the initial guess of the Gaussian amplitude and width, respectively, for each atom. In the following lattice optimization cell, the lattice constants x and y will be updated by the amount of the steps at each iteration. `x_update_step` and `y_update_step` are the hyperparameters for the steps. The reduced mean square (RMS) error between the simulated TEM image from Gaussian fitting and the given TEM image will be calculated and accumulated in `loss_array`.
+Here, atomic positions in the unit cell you input in the previous cell could be modified using peak finders. For the peak finding, `skimage.feature.peak_local_max` will be used. Peaks will be found in the square neighborhood of the original atomic positions, and the sizes of the neighborhood will be determined by `peak_finder_pad_size_list` for each atom in the unit cell. The edge sizes of each square neighborhood for each atom would be `2*np.array(peak_finder_pad_size_list) + 1` in pixels. If the neighborhood area is too small or the peak is not well defined, the peaks wouldn't be found, and the original atomic positions would be preserved. If you think the peak finder is picking the wrong peak for specific atoms, you can set the elements of `peak_finder_pad_size_list` minimally to 1, so that the peak finder cannot find the peaks, and the original positions are preserved.
 
 ### 8. Lattice optimization
 
